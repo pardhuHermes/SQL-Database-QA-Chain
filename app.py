@@ -3,7 +3,11 @@ from database.connection import (
     create_database_engine,
     test_database_connection
 )
+from database.sql_generator import generate_sql
 from database.schema_inspector import inspect_database_schema
+from dotenv import load_dotenv
+## sqlite:///C:/Users/Pardhu/Agentic AI/SQL-Database-QA-Chain/sakila.db
+load_dotenv()
 
 ## 1.Page configuration
 st.set_page_config(
@@ -180,7 +184,6 @@ if st.session_state.connection_status:
             for relationship in relationships
                 ]
             )   
-
             st.text_area(
                 label="Table Relationships",
                 value=relationship_text,
@@ -189,5 +192,26 @@ if st.session_state.connection_status:
                 )
         else:
             st.info("No foreign key relationships found.")
+
+# 8.SQL Generation Section
+st.divider()
+st.subheader("Ask Your Database")
+user_question = st.text_input(
+    "Enter your question",
+    placeholder="Example: Show the top 5 customers by ...."
+)
+# what are the top cities i which highest paying actors live in
+if st.button("Generate SQL",type='primary'):
+        try:
+            with st.spinner("Generating SQL..."):
+                generated_sql = generate_sql(
+                    engine=st.session_state.db_engine,
+                    schema_info=st.session_state.database_schema,
+                    question=user_question
+                )
+            st.subheader("Generated SQL")
+            st.code(generated_sql, language="sql")
+        except Exception as e:
+            st.error(f"SQL generation failed: {e}")
 
 

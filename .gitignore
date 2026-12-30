@@ -1,3 +1,6 @@
+create_database.py
+database.db
+P9-ConsumerComplaints.csv
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

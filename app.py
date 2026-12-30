@@ -6,7 +6,6 @@ from database.connection import (
 from database.sql_generator import generate_sql
 from database.schema_inspector import inspect_database_schema
 from dotenv import load_dotenv
-## sqlite:///C:/Users/Pardhu/Agentic AI/SQL-Database-QA-Chain/sakila.db
 load_dotenv()
 
 ## 1.Page configuration
@@ -200,7 +199,6 @@ user_question = st.text_input(
     "Enter your question",
     placeholder="Example: Show the top 5 customers by ...."
 )
-# what are the top cities i which highest paying actors live in
 if st.button("Generate SQL",type='primary'):
         try:
             with st.spinner("Generating SQL..."):

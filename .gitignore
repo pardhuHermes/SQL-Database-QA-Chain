@@ -2,6 +2,7 @@ create_database.py
 database.db
 P9-ConsumerComplaints.csv
 sakila.db
+database_input.txt
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

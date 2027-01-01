@@ -1,0 +1,8 @@
+streamlit
+langchain
+langchain-openai
+sqlalchemy
+sqlglot
+pandas
+python-dotenv
+psycopg[binary]
